@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VisionCap AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VisionCap AI</h1>
+        <p>Upload an image to generate a caption</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Analyze Image</button>
+        </form>
+
+        {% if image_url %}
+            <div class="result">
+                <img src="{{ url_for('static', filename='uploads/' + image_url) }}">
+                <h3>{{ caption }}</h3>
+            </div>
+        {% endif %}
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

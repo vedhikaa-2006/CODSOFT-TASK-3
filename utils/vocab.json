@@ -1,0 +1,19 @@
+{
+    "<PAD>": 0,
+    "<SOS>": 1,
+    "<EOS>": 2,
+    "<UNK>": 3,
+    "a": 4,
+    "man": 5,
+    "is": 6,
+    "riding": 7,
+    "bicycle": 8,
+    "on": 9,
+    "the": 10,
+    "street": 11,
+    "dog": 12,
+    "brown": 13,
+    "white": 14,
+    "sitting": 15,
+    "bench": 16
+}
