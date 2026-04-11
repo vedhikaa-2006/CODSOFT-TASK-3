@@ -8,7 +8,7 @@ app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-# Initialize the Pre-trained Model
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 ai_engine = ImageCaptioner(device)
 
@@ -24,10 +24,10 @@ def index():
             file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             file.save(file_path)
             
-            # Open and process image
+            
             raw_image = Image.open(file_path).convert("RGB")
             
-            # Use the pre-trained model to get the caption
+            
             caption = ai_engine.generate(raw_image)
             image_url = filename
 

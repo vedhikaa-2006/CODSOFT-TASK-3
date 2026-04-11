@@ -9,7 +9,7 @@ def get_transform():
     ])
 
 def generate_caption(model, image, vocab, max_len=20):
-    # FORCE evaluation mode here
+    
     model.eval() 
     
     device = next(model.parameters()).device
@@ -18,9 +18,9 @@ def generate_caption(model, image, vocab, max_len=20):
     result_caption = [vocab['<SOS>']]
     inv_vocab = {v: k for k, v in vocab.items()}
     
-    # Use torch.no_grad() to prevent BatchNorm from trying to "learn"
+    
     with torch.no_grad():
-        features = model.encoder(image) # The error happens exactly here
+        features = model.encoder(image) 
         
         for _ in range(max_len):
             tgt_tensor = torch.LongTensor(result_caption).unsqueeze(0).to(device)
